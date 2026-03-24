@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>바이브코딩 교육 참가 신청</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+      background: #f0f4ff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      max-width: 520px;
+      width: 100%;
+      padding: 48px 40px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e8eeff;
+      color: #3b5bdb;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 20px;
+      padding: 4px 14px;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #1a1a2e;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .info-chip {
+      background: #f5f7ff;
+      border: 1px solid #dde3f5;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      color: #444;
+    }
+
+    .info-chip strong { color: #3b5bdb; }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    label .required {
+      color: #e03131;
+      margin-left: 2px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1.5px solid #dde1eb;
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: #222;
+      background: #fafbff;
+      transition: border-color 0.2s;
+      outline: none;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #3b5bdb;
+      background: #fff;
+    }
+
+    textarea { resize: vertical; min-height: 80px; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: #3b5bdb;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s, transform 0.1s;
+      letter-spacing: 0.02em;
+    }
+
+    .submit-btn:hover { background: #2f4ac4; }
+    .submit-btn:active { transform: scale(0.98); }
+    .submit-btn:disabled { background: #a5b4fc; cursor: not-allowed; }
+
+    /* 완료 화면 */
+    #success-screen {
+      display: none;
+      text-align: center;
+      padding: 24px 0;
+    }
+
+    .check-icon {
+      width: 64px;
+      height: 64px;
+      background: #e8faf0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 32px;
+    }
+
+    #success-screen h2 {
+      font-size: 22px;
+      color: #1a1a2e;
+      margin-bottom: 10px;
+    }
+
+    #success-screen p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .error-msg {
+      color: #e03131;
+      font-size: 12px;
+      margin-top: 4px;
+      display: none;
+    }
+
+    #global-error {
+      background: #fff5f5;
+      border: 1px solid #ffc9c9;
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: #c92a2a;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- 신청 폼 -->
+    <div id="form-screen">
+      <span class="badge">참가 신청</span>
+      <h1>바이브코딩 교육</h1>
+      <p class="subtitle">AI와 함께하는 바이브코딩, 직접 경험해 보세요.<br>아래 정보를 입력하고 신청을 완료해 주세요.</p>
+
+      <div class="info-row">
+        <div class="info-chip"><strong>일시</strong> 2026년 3월 24일 (화)</div>
+        <div class="info-chip"><strong>형태</strong> 실습 중심 교육</div>
+      </div>
+
+      <div id="global-error"></div>
+
+      <form id="reg-form" novalidate>
+
+        <div class="form-group">
+          <label>이름 <span class="required">*</span></label>
+          <input type="text" name="name" placeholder="홍길동" />
+          <div class="error-msg" id="err-name">이름을 입력해 주세요.</div>
+        </div>
+
+        <div class="form-group">
+          <label>이메일 <span class="required">*</span></label>
+          <input type="email" name="email" placeholder="example@email.com" />
+          <div class="error-msg" id="err-email">올바른 이메일을 입력해 주세요.</div>
+        </div>
+
+        <div class="form-group">
+          <label>연락처 <span class="required">*</span></label>
+          <input type="tel" name="phone" placeholder="010-0000-0000" />
+          <div class="error-msg" id="err-phone">연락처를 입력해 주세요.</div>
+        </div>
+
+        <div class="form-group">
+          <label>소속 / 직업</label>
+          <input type="text" name="org" placeholder="회사명 또는 직업 (예: 프리랜서)" />
+        </div>
+
+        <div class="form-group">
+          <label>개발 경험 수준 <span class="required">*</span></label>
+          <select name="level">
+            <option value="">선택해 주세요</option>
+            <option value="없음">없음 (완전 처음)</option>
+            <option value="초급">초급 (기초 문법 정도)</option>
+            <option value="중급">중급 (간단한 프로젝트 경험)</option>
+            <option value="고급">고급 (실무 경험 있음)</option>
+          </select>
+          <div class="error-msg" id="err-level">경험 수준을 선택해 주세요.</div>
+        </div>
+
+        <div class="form-group">
+          <label>참가 동기 / 기대사항</label>
+          <textarea name="motivation" placeholder="교육에 참가하고 싶은 이유나 기대하는 점을 자유롭게 적어 주세요."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">신청하기</button>
+      </form>
+    </div>
+
+    <!-- 완료 화면 -->
+    <div id="success-screen">
+      <div class="check-icon">✓</div>
+      <h2>신청이 완료되었습니다!</h2>
+      <p>참가 신청해 주셔서 감사합니다.<br>확인 후 이메일 또는 연락처로 안내드리겠습니다.</p>
+    </div>
+
+  </div>
+
+  <script>
+    // =====================================================
+    // TODO: Google Apps Script 배포 후 아래 URL을 교체하세요
+    const APPS_SCRIPT_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
+    // =====================================================
+
+    const form = document.getElementById('reg-form');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validate()) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '제출 중...';
+
+      const data = {
+        timestamp: new Date().toLocaleString('ko-KR'),
+        name:       form.name.value.trim(),
+        email:      form.email.value.trim(),
+        phone:      form.phone.value.trim(),
+        org:        form.org.value.trim(),
+        level:      form.level.value,
+        motivation: form.motivation.value.trim(),
+      };
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',              // Apps Script CORS 우회
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+
+        // no-cors 에서는 응답을 읽을 수 없으므로 성공으로 처리
+        showSuccess();
+      } catch (err) {
+        showGlobalError('제출 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = '신청하기';
+      }
+    });
+
+    function validate() {
+      let ok = true;
+
+      const name  = form.name.value.trim();
+      const email = form.email.value.trim();
+      const phone = form.phone.value.trim();
+      const level = form.level.value;
+
+      setError('err-name',  !name,  name === '');
+      setError('err-email', !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+      setError('err-phone', !phone);
+      setError('err-level', !level);
+
+      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !phone || !level) ok = false;
+      hideGlobalError();
+      return ok;
+    }
+
+    function setError(id, show) {
+      document.getElementById(id).style.display = show ? 'block' : 'none';
+    }
+
+    function showGlobalError(msg) {
+      const el = document.getElementById('global-error');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    function hideGlobalError() {
+      document.getElementById('global-error').style.display = 'none';
+    }
+
+    function showSuccess() {
+      document.getElementById('form-screen').style.display = 'none';
+      document.getElementById('success-screen').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
